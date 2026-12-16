@@ -93,7 +93,8 @@
   const click = id => document.getElementById(id)?.click();
   document.getElementById("historyShortcut").addEventListener("click", () => click('historyTab'));
   document.getElementById("navCalculator").addEventListener("click", () => {
-    click("calculatorTab"); setActive("navCalculator");
+    document.querySelectorAll(".page").forEach(page => { page.classList.toggle("active", page.id === "calculator"); page.classList.toggle("hidden", page.id !== "calculator"); });
+    setActive("navCalculator");
   });
   document.getElementById("navThemes").addEventListener("click", () => {
     click("themeBtn"); setActive("navThemes");
