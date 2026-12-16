@@ -420,3 +420,7 @@ footer span {
   .key { height: 54px; border-radius: 13px; }
   .keys { gap: 7px; }
 }
+
+
+/* Rohit Calc photo branding */
+.brand-icon{width:48px;height:48px;object-fit:cover;border-radius:12px;display:block;flex:0 0 48px;}
