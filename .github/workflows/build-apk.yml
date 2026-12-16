@@ -5,6 +5,12 @@ on:
   push:
     paths:
       - ".github/workflows/build-apk.yml"
+      - "index.html"
+      - "style.css"
+      - "app.js"
+      - "manifest.json"
+      - "sw.js"
+      - "icons/**"
 
 permissions:
   contents: read
