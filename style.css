@@ -105,3 +105,8 @@ body.light{--bg:#edf5ed;--surface:rgba(255,255,255,.85);--surface2:#e3efe2;--tex
 .pro-feature small { display:inline-block; margin-top:10px; color:#aaff66; font-size:9px; font-weight:800; letter-spacing:.7px; }
 .pro-back { margin-top:18px; }
 @media(max-width:380px) { .pro-feature-grid { gap:8px; } .pro-feature { padding:13px 10px; } .pro-pill { padding:9px 11px; } }
+
+
+/* Hide only the main Converter tab; keep converter pages and bottom shortcuts working. */
+.mode-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.mode-tabs > .tab[data-page="converter"] { display: none; }
