@@ -108,5 +108,15 @@ body.light{--bg:#edf5ed;--surface:rgba(255,255,255,.85);--surface2:#e3efe2;--tex
 
 
 /* Hide only the main Converter tab; keep converter pages and bottom shortcuts working. */
-.mode-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.mode-tabs > .tab[data-page="converter"] { display: none; }
+.mode-tabs {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  width: 100%;
+}
+.mode-tabs > .mode,
+.mode-tabs > .tab:not([data-page="converter"]) {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  justify-self: stretch;
+}
+.mode-tabs > .tab[data-page="converter"] { display: none !important; }
