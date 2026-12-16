@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101813">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#020b06">
   <meta name="application-name" content="Rohit Calc">
-  <meta name="description" content="Rohit Calc - Smart Basic and Scientific Calculator">
+  <meta name="description" content="Rohit Calc - Calculate Smart, Live Better">
   <title>Rohit Calc</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icons/file_00000000554c81fa9568e06b9396b64d.png" type="image/png">
@@ -17,70 +17,119 @@
   <header class="topbar">
     <div class="brand">
       <img class="brand-icon" src="icons/file_00000000554c81fa9568e06b9396b64d.png" alt="Rohit Calc logo">
-      <div><h1>Rohit <span>Calc</span></h1><p>SMART CALCULATOR</p></div>
+      <div class="brand-copy"><h1>Rohit <span>Calc</span></h1><p>Calculate Smart, Live Better</p></div>
     </div>
-    <button class="theme-btn" id="themeBtn" aria-label="Change theme">☀</button>
+    <div class="header-actions">
+      <div class="pro-pill" aria-label="Pro features coming soon"><span>♛</span> Pro</div>
+      <button class="theme-btn" id="themeBtn" aria-label="Change theme" title="Settings / Theme">⚙</button>
+    </div>
   </header>
-  <nav class="tabs">
-    <button class="tab active" data-page="calculator">Calculator</button>
-    <button class="tab" data-page="converter">Converter</button>
-    <button class="tab" data-page="history">History</button>
-  </nav>
+
   <main>
     <section class="page active" id="calculator">
       <div class="display">
-        <div class="display-top"><span id="modeLabel">BASIC MODE</span><button id="voiceBtn" title="Voice calculator">🎙</button></div>
-        <div id="expression">0</div><div id="result">0</div>
+        <div class="display-top"><span id="modeLabel">BASIC MODE</span><button id="voiceBtn" title="Voice calculator" aria-label="Voice calculator">🎙</button></div>
+        <div id="expression">0</div>
+        <div class="display-bottom"><button id="historyShortcut" aria-label="Open calculation history">◴</button><div id="result">0</div></div>
       </div>
-      <div class="mode-switch">
-        <button class="mode active" data-mode="basic">Basic</button>
-        <button class="mode" data-mode="scientific">Scientific</button>
-      </div>
+
+      <nav class="tabs mode-tabs" aria-label="Calculator modes">
+        <button class="mode active" data-mode="basic">▦ <span>Basic</span></button>
+        <button class="mode" data-mode="scientific">⚗ <span>Scientific</span></button>
+        <button class="tab" data-page="converter">⇄ <span>Converter</span></button>
+        <button class="tab" data-page="history">▥ <span>History</span></button>
+      </nav>
+
       <div class="keys" id="basicKeys">
-        <button class="key utility" data-action="clear">AC</button><button class="key utility" data-action="delete">DEL</button><button class="key utility" data-value="%">%</button><button class="key operator" data-value="÷">÷</button>
+        <button class="key utility" data-action="clear">AC</button><button class="key utility" data-action="sign">+/−</button><button class="key utility" data-value="%">%</button><button class="key operator" data-value="÷">÷</button>
         <button class="key" data-value="7">7</button><button class="key" data-value="8">8</button><button class="key" data-value="9">9</button><button class="key operator" data-value="×">×</button>
         <button class="key" data-value="4">4</button><button class="key" data-value="5">5</button><button class="key" data-value="6">6</button><button class="key operator" data-value="−">−</button>
         <button class="key" data-value="1">1</button><button class="key" data-value="2">2</button><button class="key" data-value="3">3</button><button class="key operator" data-value="+">+</button>
-        <button class="key utility" data-action="sign">+/−</button><button class="key" data-value="0">0</button><button class="key" data-value=".">.</button><button class="key equals" data-action="equals">=</button>
+        <button class="key zero" data-value="0">0</button><button class="key" data-value=".">.</button><button class="key utility delete-key" data-action="delete">⌫</button><button class="key equals" data-action="equals">=</button>
       </div>
+
       <div class="keys scientific-keys hidden" id="scientificKeys">
-        <button class="key utility" data-action="clear">AC</button><button class="key utility" data-action="delete">DEL</button><button class="key operator" data-value="(">(</button><button class="key operator" data-value=")">)</button>
+        <button class="key utility" data-action="clear">AC</button><button class="key utility" data-action="delete">⌫</button><button class="key operator" data-value="(">(</button><button class="key operator" data-value=")">)</button>
         <button class="key scientific" data-value="sin(">sin</button><button class="key scientific" data-value="cos(">cos</button><button class="key scientific" data-value="tan(">tan</button><button class="key scientific" data-value="sqrt(">√</button>
         <button class="key scientific" data-value="log(">log</button><button class="key scientific" data-value="ln(">ln</button><button class="key scientific" data-value="π">π</button><button class="key scientific" data-value="^">xʸ</button>
         <button class="key" data-value="7">7</button><button class="key" data-value="8">8</button><button class="key" data-value="9">9</button><button class="key operator" data-value="÷">÷</button>
         <button class="key" data-value="4">4</button><button class="key" data-value="5">5</button><button class="key" data-value="6">6</button><button class="key operator" data-value="×">×</button>
         <button class="key" data-value="1">1</button><button class="key" data-value="2">2</button><button class="key" data-value="3">3</button><button class="key operator" data-value="−">−</button>
-        <button class="key" data-value="0">0</button><button class="key" data-value=".">.</button><button class="key operator" data-value="+">+</button><button class="key equals" data-action="equals">=</button>
+        <button class="key zero" data-value="0">0</button><button class="key" data-value=".">.</button><button class="key operator" data-value="+">+</button><button class="key equals" data-action="equals">=</button>
       </div>
     </section>
+
     <section class="page hidden" id="converter">
-      <h2>Unit Converter</h2><div class="panel">
+      <h2>Unit Converter</h2><div class="panel" id="unitPanel">
         <label for="unitType">Conversion type</label><select id="unitType"><option value="length">Length</option><option value="weight">Weight</option><option value="temperature">Temperature</option></select>
         <input id="unitInput" type="number" placeholder="Enter value" value="1">
         <div class="convert-row"><select id="unitFrom"></select><span>→</span><select id="unitTo"></select></div>
         <button class="primary-btn" id="convertUnit">Convert</button><div class="conversion-result" id="unitResult">Result appears here</div>
       </div>
-      <h2>Currency Converter</h2><div class="panel">
+      <h2>Currency Converter</h2><div class="panel" id="currencyPanel">
         <label for="currencyAmount">Amount</label><input id="currencyAmount" type="number" value="1" min="0">
         <div class="convert-row"><select id="currencyFrom"><option value="INR">INR ₹</option><option value="USD">USD $</option><option value="EUR">EUR €</option><option value="GBP">GBP £</option><option value="JPY">JPY ¥</option></select><span>→</span><select id="currencyTo"><option value="USD">USD $</option><option value="INR">INR ₹</option><option value="EUR">EUR €</option><option value="GBP">GBP £</option><option value="JPY">JPY ¥</option></select></div>
         <button class="primary-btn" id="convertCurrency">Get Live Rate</button><div class="conversion-result" id="currencyResult">Live result appears here</div><small id="currencyUpdated"></small>
       </div>
     </section>
+
     <section class="page hidden" id="history">
       <div class="history-heading"><h2>Calculation History</h2><button id="clearHistory">Clear All</button></div>
       <div id="historyList" class="history-list"><p class="empty">No calculations yet.</p></div>
     </section>
   </main>
-  <footer>Rohit Calc <span>•</span> Made for smarter calculations</footer>
+
+  <nav class="bottom-nav" aria-label="Quick tools">
+    <button class="bottom-item active" id="navCalculator"><span>⌂</span><small>Calculator</small><i></i></button>
+    <button class="bottom-item" id="navThemes"><span>☷</span><small>Themes</small></button>
+    <button class="bottom-item" id="navVoice"><span>🎙</span><small>Voice</small></button>
+    <button class="bottom-item" id="navUnit"><span>▱</span><small>Unit</small></button>
+    <button class="bottom-item" id="navCurrency"><span>₹</span><small>Currency</small></button>
+  </nav>
 </div>
 <script src="app.js"></script>
 <script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(error => {
-      console.error("Service worker registration failed:", error);
+(function () {
+  const click = id => document.getElementById(id)?.click();
+  document.getElementById("historyShortcut").addEventListener("click", () => click('historyTab'));
+  document.getElementById("navCalculator").addEventListener("click", () => {
+    click("calculatorTab"); setActive("navCalculator");
+  });
+  document.getElementById("navThemes").addEventListener("click", () => {
+    click("themeBtn"); setActive("navThemes");
+  });
+  document.getElementById("navVoice").addEventListener("click", () => {
+    click("voiceBtn"); setActive("navVoice");
+  });
+  document.getElementById("navUnit").addEventListener("click", () => {
+    click("converterTab"); setActive("navUnit");
+    setTimeout(() => document.getElementById("unitPanel").scrollIntoView({behavior:"smooth",block:"start"}), 60);
+  });
+  document.getElementById("navCurrency").addEventListener("click", () => {
+    click("converterTab"); setActive("navCurrency");
+    setTimeout(() => document.getElementById("currencyPanel").scrollIntoView({behavior:"smooth",block:"start"}), 60);
+  });
+  function setActive(id) {
+    document.querySelectorAll(".bottom-item").forEach(el => el.classList.toggle("active", el.id === id));
+  }
+  document.querySelectorAll('.tab[data-page="converter"], .tab[data-page="history"]').forEach(el => {
+    el.addEventListener("click", () => setActive(""));
+  });
+  document.getElementById("historyShortcut").addEventListener("click", () => setActive(""));
+  document.querySelectorAll(".mode").forEach(el => el.addEventListener("click", () => setActive("navCalculator")));
+  document.querySelectorAll(".tab[data-page]").forEach(el => {
+    if (el.dataset.page === "converter") el.id = "converterTab";
+    if (el.dataset.page === "history") el.id = "historyTab";
+  });
+  document.querySelectorAll(".tab[data-page]").forEach(el => {
+    el.addEventListener("click", () => {
+      document.querySelectorAll(".bottom-item").forEach(item => item.classList.remove("active"));
     });
   });
+  document.getElementById("historyShortcut").addEventListener("click", () => click("historyTab"));
+})();
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(console.error));
 }
 </script>
 </body>
