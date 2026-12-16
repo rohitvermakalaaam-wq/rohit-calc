@@ -1,4 +1,4 @@
-const CACHE_NAME = "rohit-calc-v1";
+const CACHE_NAME = "rohit-calc-v2";
 const APP_FILES = [
   "./",
   "./index.html",
@@ -6,6 +6,7 @@ const APP_FILES = [
   "./app.js",
   "./manifest.json",
   "./icons/icon-192.svg",
+  "./icons/file_00000000554c81fa9568e06b9396b64d.png",
   "./icons/icon-512.svg"
 ];
 
