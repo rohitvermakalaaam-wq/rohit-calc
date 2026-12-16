@@ -2,25 +2,15 @@
   "id": "./",
   "name": "Rohit Calc",
   "short_name": "Rohit Calc",
-  "description": "Smart Basic and Scientific Calculator",
+  "description": "Calculate Smart, Live Better",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#101813",
-  "theme_color": "#101813",
+  "background_color": "#020a05",
+  "theme_color": "#020a05",
   "icons": [
-    {
-      "src": "icons/file_00000000554c81fa9568e06b9396b64d.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icons/file_00000000554c81fa9568e06b9396b64d.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    }
+    {"src":"icons/file_00000000554c81fa9568e06b9396b64d.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"icons/file_00000000554c81fa9568e06b9396b64d.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
   ]
 }
