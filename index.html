@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101813">
+  <meta name="application-name" content="Rohit Calc">
+  <meta name="description" content="Rohit Calc - Smart Basic and Scientific Calculator">
+  <title>Rohit Calc</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">R</div>
+      <div>
+        <h1>Rohit <span>Calc</span></h1>
+        <p>SMART CALCULATOR</p>
+      </div>
+    </div>
+    <button class="theme-btn" id="themeBtn" aria-label="Change theme">☀</button>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-page="calculator">Calculator</button>
+    <button class="tab" data-page="converter">Converter</button>
+    <button class="tab" data-page="history">History</button>
+  </nav>
+
+  <main>
+    <section class="page active" id="calculator">
+      <div class="display">
+        <div class="display-top">
+          <span id="modeLabel">BASIC MODE</span>
+          <button id="voiceBtn" title="Voice calculator">🎙</button>
+        </div>
+        <div id="expression">0</div>
+        <div id="result">0</div>
+      </div>
+
+      <div class="mode-switch">
+        <button class="mode active" data-mode="basic">Basic</button>
+        <button class="mode" data-mode="scientific">Scientific</button>
+      </div>
+
+      <div class="keys" id="basicKeys">
+        <button class="key utility" data-action="clear">AC</button>
+        <button class="key utility" data-action="delete">DEL</button>
+        <button class="key utility" data-value="%">%</button>
+        <button class="key operator" data-value="÷">÷</button>
+
+        <button class="key" data-value="7">7</button>
+        <button class="key" data-value="8">8</button>
+        <button class="key" data-value="9">9</button>
+        <button class="key operator" data-value="×">×</button>
+
+        <button class="key" data-value="4">4</button>
+        <button class="key" data-value="5">5</button>
+        <button class="key" data-value="6">6</button>
+        <button class="key operator" data-value="−">−</button>
+
+        <button class="key" data-value="1">1</button>
+        <button class="key" data-value="2">2</button>
+        <button class="key" data-value="3">3</button>
+        <button class="key operator" data-value="+">+</button>
+
+        <button class="key utility" data-action="sign">+/−</button>
+        <button class="key" data-value="0">0</button>
+        <button class="key" data-value=".">.</button>
+        <button class="key equals" data-action="equals">=</button>
+      </div>
+
+      <div class="keys scientific-keys hidden" id="scientificKeys">
+        <button class="key utility" data-action="clear">AC</button>
+        <button class="key utility" data-action="delete">DEL</button>
+        <button class="key operator" data-value="(">(</button>
+        <button class="key operator" data-value=")">)</button>
+
+        <button class="key scientific" data-value="sin(">sin</button>
+        <button class="key scientific" data-value="cos(">cos</button>
+        <button class="key scientific" data-value="tan(">tan</button>
+        <button class="key scientific" data-value="sqrt(">√</button>
+
+        <button class="key scientific" data-value="log(">log</button>
+        <button class="key scientific" data-value="ln(">ln</button>
+        <button class="key scientific" data-value="π">π</button>
+        <button class="key scientific" data-value="^">xʸ</button>
+
+        <button class="key" data-value="7">7</button>
+        <button class="key" data-value="8">8</button>
+        <button class="key" data-value="9">9</button>
+        <button class="key operator" data-value="÷">÷</button>
+
+        <button class="key" data-value="4">4</button>
+        <button class="key" data-value="5">5</button>
+        <button class="key" data-value="6">6</button>
+        <button class="key operator" data-value="×">×</button>
+
+        <button class="key" data-value="1">1</button>
+        <button class="key" data-value="2">2</button>
+        <button class="key" data-value="3">3</button>
+        <button class="key operator" data-value="−">−</button>
+
+        <button class="key" data-value="0">0</button>
+        <button class="key" data-value=".">.</button>
+        <button class="key operator" data-value="+">+</button>
+        <button class="key equals" data-action="equals">=</button>
+      </div>
+    </section>
+
+    <section class="page hidden" id="converter">
+      <h2>Unit Converter</h2>
+      <div class="panel">
+        <label for="unitType">Conversion type</label>
+        <select id="unitType">
+          <option value="length">Length</option>
+          <option value="weight">Weight</option>
+          <option value="temperature">Temperature</option>
+        </select>
+
+        <input id="unitInput" type="number" placeholder="Enter value" value="1">
+        <div class="convert-row">
+          <select id="unitFrom"></select>
+          <span>→</span>
+          <select id="unitTo"></select>
+        </div>
+        <button class="primary-btn" id="convertUnit">Convert</button>
+        <div class="conversion-result" id="unitResult">Result appears here</div>
+      </div>
+
+      <h2>Currency Converter</h2>
+      <div class="panel">
+        <label for="currencyAmount">Amount</label>
+        <input id="currencyAmount" type="number" value="1" min="0">
+        <div class="convert-row">
+          <select id="currencyFrom">
+            <option value="INR">INR ₹</option>
+            <option value="USD">USD $</option>
+            <option value="EUR">EUR €</option>
+            <option value="GBP">GBP £</option>
+            <option value="JPY">JPY ¥</option>
+          </select>
+          <span>→</span>
+          <select id="currencyTo">
+            <option value="USD">USD $</option>
+            <option value="INR">INR ₹</option>
+            <option value="EUR">EUR €</option>
+            <option value="GBP">GBP £</option>
+            <option value="JPY">JPY ¥</option>
+          </select>
+        </div>
+        <button class="primary-btn" id="convertCurrency">Get Live Rate</button>
+        <div class="conversion-result" id="currencyResult">Live result appears here</div>
+        <small id="currencyUpdated"></small>
+      </div>
+    </section>
+
+    <section class="page hidden" id="history">
+      <div class="history-heading">
+        <h2>Calculation History</h2>
+        <button id="clearHistory">Clear All</button>
+      </div>
+      <div id="historyList" class="history-list">
+        <p class="empty">No calculations yet.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>Rohit Calc <span>•</span> Made for smarter calculations</footer>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
