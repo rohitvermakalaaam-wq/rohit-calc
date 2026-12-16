@@ -1,4 +1,4 @@
-const CACHE_NAME = "rohit-calc-v4-glass";
+const CACHE_NAME = "rohit-calc-v5-hide-converter";
 const APP_FILES = [
   "./","./index.html","./style.css","./app.js","./manifest.json","./sw.js",
   "./icons/icon-192.svg","./icons/file_00000000554c81fa9568e06b9396b64d.png","./icons/icon-512.svg"
