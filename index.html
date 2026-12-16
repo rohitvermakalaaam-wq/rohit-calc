@@ -102,8 +102,7 @@
     <button class="bottom-item active" id="navCalculator"><span>⌂</span><small>Calculator</small><i></i></button>
     <button class="bottom-item" id="navThemes"><span>☷</span><small>Themes</small></button>
     <button class="bottom-item" id="navVoice"><span>🎙</span><small>Voice</small></button>
-    <button class="bottom-item" id="navUnit"><span>▱</span><small>Unit</small></button>
-    <button class="bottom-item" id="navCurrency"><span>₹</span><small>Currency</small></button>
+    <button class="bottom-item" id="navConverter"><span>⇄</span><small>Converter</small></button>
   </nav>
 </div>
 <script src="app.js"></script>
@@ -121,13 +120,9 @@
   document.getElementById("navVoice").addEventListener("click", () => {
     click("voiceBtn"); setActive("navVoice");
   });
-  document.getElementById("navUnit").addEventListener("click", () => {
-    click("converterTab"); setActive("navUnit");
-    setTimeout(() => document.getElementById("unitPanel").scrollIntoView({behavior:"smooth",block:"start"}), 60);
-  });
-  document.getElementById("navCurrency").addEventListener("click", () => {
-    click("converterTab"); setActive("navCurrency");
-    setTimeout(() => document.getElementById("currencyPanel").scrollIntoView({behavior:"smooth",block:"start"}), 60);
+  document.getElementById("navConverter").addEventListener("click", () => {
+    click("converterTab"); setActive("navConverter");
+    window.scrollTo({top:0,behavior:"smooth"});
   });
   function setActive(id) {
     document.querySelectorAll(".bottom-item").forEach(el => el.classList.toggle("active", el.id === id));
