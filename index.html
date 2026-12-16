@@ -20,7 +20,7 @@
       <div class="brand-copy"><h1>Rohit <span>Calc</span></h1><p>Calculate Smart, Live Better</p></div>
     </div>
     <div class="header-actions">
-      <div class="pro-pill" aria-label="Pro features coming soon"><span>♛</span> Pro</div>
+      <button class="pro-pill tab" id="proTab" data-page="pro" aria-label="Open Pro features"><span>♛</span> Pro</button>
       <button class="theme-btn" id="themeBtn" aria-label="Change theme" title="Settings / Theme">⚙</button>
     </div>
   </header>
@@ -71,6 +71,25 @@
         <div class="convert-row"><select id="currencyFrom"><option value="INR">INR ₹</option><option value="USD">USD $</option><option value="EUR">EUR €</option><option value="GBP">GBP £</option><option value="JPY">JPY ¥</option></select><span>→</span><select id="currencyTo"><option value="USD">USD $</option><option value="INR">INR ₹</option><option value="EUR">EUR €</option><option value="GBP">GBP £</option><option value="JPY">JPY ¥</option></select></div>
         <button class="primary-btn" id="convertCurrency">Get Live Rate</button><div class="conversion-result" id="currencyResult">Live result appears here</div><small id="currencyUpdated"></small>
       </div>
+    </section>
+
+    <section class="page hidden" id="pro">
+      <div class="pro-hero">
+        <div class="pro-crown">♛</div>
+        <p class="pro-kicker">ROHIT CALC</p>
+        <h2>Unlock <span>Pro</span></h2>
+        <p class="pro-description">A smarter, more personal calculation experience.</p>
+        <div class="coming-soon">COMING SOON</div>
+        <p class="pro-note">Pro features are not active yet. No payment is required now.</p>
+      </div>
+      <h2 class="pro-section-title">Planned Pro Features</h2>
+      <div class="pro-feature-grid">
+        <article class="pro-feature"><span>✦</span><h3>Premium Themes</h3><p>Exclusive calculator looks.</p><small>COMING SOON</small></article>
+        <article class="pro-feature"><span>⌁</span><h3>Advanced Tools</h3><p>More powerful calculation tools.</p><small>COMING SOON</small></article>
+        <article class="pro-feature"><span>◷</span><h3>History Backup</h3><p>Keep important calculations safe.</p><small>COMING SOON</small></article>
+        <article class="pro-feature"><span>▣</span><h3>Home Screen Widgets</h3><p>Quick access from your home screen.</p><small>COMING SOON</small></article>
+      </div>
+      <button class="primary-btn pro-back tab" data-page="calculator">Back to Calculator</button>
     </section>
 
     <section class="page hidden" id="history">
