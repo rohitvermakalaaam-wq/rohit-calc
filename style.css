@@ -256,3 +256,14 @@ body.light .confirm-cancel {
 body.light .confirm-delete {
   color:#fff;background:linear-gradient(145deg,#36c85a,#159b3a);
 }
+
+
+/* Hide the unwanted caret/selection line beside the calculator result */
+#result {
+  caret-color: transparent !important;
+  outline: none !important;
+  user-select: none;
+  -webkit-user-select: none;
+  overflow: hidden !important;
+}
+#result::after { content: none !important; display: none !important; }
