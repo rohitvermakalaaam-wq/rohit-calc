@@ -238,3 +238,21 @@ body.light .primary-btn {
 }
 body.light .history-heading button { color:#168d38; }
 body.light .empty { background:#fff; border:1px solid #e0e9df; }
+
+
+/* Light-theme confirmation popup refinements */
+body.light .confirm-overlay { background:rgba(20,35,23,.38); }
+body.light .confirm-dialog {
+  color:#1b3020;
+  background:linear-gradient(150deg,#ffffff,#edf5eb);
+  border:1px solid #c9ddc7;
+  box-shadow:0 18px 48px rgba(24,65,31,.20),inset 0 1px 3px #fff;
+}
+body.light .confirm-icon { background:#fff0ef;color:#d94a4a; }
+body.light .confirm-dialog p { color:#617365; }
+body.light .confirm-cancel {
+  color:#31543a;background:#edf4ec;border:1px solid #d2e1d0;
+}
+body.light .confirm-delete {
+  color:#fff;background:linear-gradient(145deg,#36c85a,#159b3a);
+}
