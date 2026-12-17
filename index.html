@@ -96,6 +96,18 @@
       <div class="history-heading"><h2>Calculation History</h2><button id="clearHistory">Clear All</button></div>
       <div id="historyList" class="history-list"><p class="empty">No calculations yet.</p></div>
     </section>
+
+    <div class="confirm-overlay hidden" id="clearHistoryModal" role="dialog" aria-modal="true" aria-labelledby="clearHistoryTitle">
+      <div class="confirm-dialog">
+        <div class="confirm-icon">⌫</div>
+        <h2 id="clearHistoryTitle">Clear History?</h2>
+        <p>Are you sure you want to delete all calculation history?</p>
+        <div class="confirm-actions">
+          <button class="confirm-cancel" id="cancelClearHistory">Cancel</button>
+          <button class="confirm-delete" id="confirmClearHistory">Clear History</button>
+        </div>
+      </div>
+    </div>
   </main>
 
   <nav class="bottom-nav" aria-label="Quick tools">
