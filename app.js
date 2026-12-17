@@ -255,12 +255,23 @@ function renderHistory() {
   });
 }
 
-$("clearHistory").addEventListener("click", () => {
-  if (!confirm("Delete all calculation history?")) return;
+const clearHistoryModal = $("clearHistoryModal");
+const closeClearHistoryModal = () => clearHistoryModal.classList.add("hidden");
 
+$("clearHistory").addEventListener("click", () => {
+  if (!history.length) return;
+  clearHistoryModal.classList.remove("hidden");
+});
+
+$("cancelClearHistory").addEventListener("click", closeClearHistoryModal);
+$("confirmClearHistory").addEventListener("click", () => {
   history = [];
   localStorage.removeItem("calcHistory");
   renderHistory();
+  closeClearHistoryModal();
+});
+clearHistoryModal.addEventListener("click", event => {
+  if (event.target === clearHistoryModal) closeClearHistoryModal();
 });
 
 renderHistory();
